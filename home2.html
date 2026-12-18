@@ -1,0 +1,359 @@
+
+
+تصدير
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>videos</title>
+  <link rel="icon" type="" href="/images/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="ميكسات (1).png">
+
+  <style>
+    .home-title-dropdown {
+      position: relative;
+      display: inline-block;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border-radius: 0;
+      animation: none;
+    }
+
+    .home-title-trigger {
+      margin: 0;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-family: inherit;
+      padding: 6px 10px;
+    }
+
+    .home-hover-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: min(260px, 85vw);
+      background-color: #ffffff;
+      color: #120938;
+      border: 1px solid #d0d7de;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      padding: 12px;
+      z-index: 2000;
+      text-align: right;
+      animation: none;
+    }
+
+    .home-title-dropdown:hover .home-hover-menu,
+    .home-title-dropdown:focus-within .home-hover-menu,
+    .home-title-dropdown.open .home-hover-menu {
+      display: block;
+    }
+
+    .home-menu-section {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border-radius: 0;
+      animation: none;
+    }
+
+    .home-menu-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #555555;
+      padding: 4px 10px;
+    }
+
+    .home-hover-menu a {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      color: #120938;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .home-hover-menu a:hover {
+      background-color: #120938;
+      color: #ffffff;
+    }
+
+    .home-menu-sep {
+      height: 1px;
+      background-color: #e0e0e0;
+      margin: 8px 0;
+      padding: 0;
+      animation: none;
+    }
+
+    .dynamic-video, .dynamic-iframe, .dynamic-thumb {
+      width: 100%;
+      height: clamp(170px, 28vw, 220px);
+      border-radius: 20px;
+      border: 0;
+      background: #000;
+      object-fit: cover;
+      margin-top: 8px;
+      display: block;
+    }
+
+    .watch-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .pinned-card {
+      border: 2px solid #eab308 !important;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2) !important;
+    }
+
+    .pin-badge-home {
+      display: inline-block;
+      background: #eab308;
+      color: #111827;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    #hadith-section {
+      grid-column: 1 / -1;
+      width: 100%;
+      border: 0;
+      border-top: 1px solid var(--border-color, #e0e0e0);
+      margin: 12px 0;
+    }
+
+    html.dark-mode .home-hover-menu {
+      background-color: #181818;
+      color: #f5f5f5;
+      border-color: #333333;
+    }
+
+    html.dark-mode .home-menu-label {
+      color: #aaaaaa;
+    }
+
+    html.dark-mode .home-hover-menu a {
+      color: #f5f5f5;
+    }
+
+    html.dark-mode .home-hover-menu a:hover {
+      background-color: #27272a;
+      color: #60a5fa;
+    }
+
+    html.dark-mode .home-menu-sep {
+      background-color: #333333;
+    }
+  </style>
+</head>
+
+<body id="moaz">
+  <header id="header">
+    <div class="home-title-dropdown" id="titleDropdown">
+      <button type="button" class="home-title-trigger" aria-expanded="false" onclick="toggleTitleDropdown(event)">
+        <h1 style="padding: 0; margin: 0;">mexmoaz ▾</h1>
+      </button>
+      <div class="home-hover-menu">
+        <div class="home-menu-section">
+          <span class="home-menu-label">أقسام صفحة الفيديوهات</span>
+          <a href="#header">أعلى الصفحة</a>
+          <a href="#vidios">أهم فيديوهات القناة</a>
+          <a href="#hadith-section">أحاديث شريفة</a>
+        </div>
+        <div class="home-menu-sep"></div>
+        <div class="home-menu-section">
+          <span class="home-menu-label">صفحات الموقع</span>
+          <a href="index.html">الصفحة الرئيسية (index.html)</a>
+          <a href="index.html#about">من نحن (About)</a>
+          <a href="index.html#serves">الخدمات (Serves)</a>
+          <a href="admin.html">لوحة الأدمن (admin.html)</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>صلي علي الحبيب قبل ما تبدأ</h2>
+  </header>
+
+  <label for="vedeos">احاديث شريفة</label>
+  <div class="box">
+    <div id="vidios">
+      <!-- الفيديوهات والصور المضافة من الأدمن ستظهر هنا في الجزء العلوي -->
+      <span id="static-videos-start" style="display:none;"></span>
+
+      <hr id="hadith-section">
+
+      <div class="box4">
+        <h3>حديث شريف</h3>
+        <p>عن أنس بن مالك، عن النَّبِيّ ﷺ قال: «ثَلاثٌ مَن كُنَّ فيه وجَدَ حَلاوَةَ الإيمانِ: أنْ يَكونَ اللَّهُ ورَسولُهُ أحَبَّ إلَيْهِ ممَّا سِواهُما، وأَنْ يُحِبَّ المَرْءَ لا يُحِبُّهُ إلَّا لِلَّهِ， وأَنْ يَكْرَهَ أنْ يَعُودَ في الكُفْرِ كما يَكْرَهُ أنْ يُقْذَفَ في النَّارِ.» متفق عليه</p>
+      </div>
+      <div class="box5">
+        <h3>حديث شريف</h3>
+        <p>عن عبد الله بن مسعود، قال: قال رسول الله ﷺ: «عليكم بالصدق، فإنَّ الصِّدْقَ يَهْدِي إلى البِرِّ، وإنَّ البِرَّ يَهْدِي إلى الجَنَّةِ، وما يزال الرجل يصدق ويتحرى الصدق حتى يكتب عند الله صِدِّيقًا. وإياكم والكذب، فإنَّ الكَذِبَ يَهْدِي إلى الفُجُورِ، وإنَّ الفُجُورَ يَهْدِي إلى النَّارِ، وما يزال الرَّجُلَ يَكْذِبُ ويتحرى الكذب حتَّى يُكْتَبَ عِنْدَ اللَّهِ كَذَّابًا.» متفق عليه</p>
+      </div>
+
+      <!-- أي أحاديث أو مقالات تضاف من الأدمن ستنزل هنا تحت قسم الأحاديث -->
+      <span id="dynamic-hadith-anchor" style="display:none;"></span>
+    </div>
+  </div>
+
+  <script>
+    if (localStorage.getItem('site-theme') === 'dark' || localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark-mode');
+    }
+
+    function toggleTitleDropdown(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById("titleDropdown");
+      const trigger = dropdown.querySelector(".home-title-trigger");
+      const isOpen = dropdown.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    document.addEventListener("click", () => {
+      const dropdown = document.getElementById("titleDropdown");
+      if (dropdown && dropdown.classList.contains("open")) {
+        dropdown.classList.remove("open");
+        dropdown.querySelector(".home-title-trigger").setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+  <script src="storage.js"></script>
+  <script>
+    function extractYTId(url) {
+      const m1 = url.match(/youtube\.com\/watch\?v=([^&]+)/);
+      if (m1) return m1[1];
+      const m2 = url.match(/youtu\.be\/([^?&]+)/);
+      if (m2) return m2[1];
+      const m3 = url.match(/youtube\.com\/shorts\/([^?&]+)/);
+      if (m3) return m3[1];
+      return null;
+    }
+
+    function getYT(url) {
+      const id = extractYTId(url);
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+
+    function getDefaultYTThumb(url) {
+      const id = extractYTId(url);
+      return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+    }
+
+    async function renderAdminPostsInHome() {
+      const container = document.getElementById("vidios");
+      const mediaAnchor = document.getElementById("static-videos-start");
+      const hadithAnchor = document.getElementById("dynamic-hadith-anchor");
+      const posts = await getAllPostsFromDB();
+
+      posts.slice().reverse().forEach((post) => {
+        const isArticle = post.type === "article";
+        const card = document.createElement("div");
+        card.className = isArticle ? "box4" : "box1";
+        if (post.pinned) {
+          card.classList.add("pinned-card");
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "pin-badge-home";
+          pinBadge.textContent = "📌 منشور مثبّت";
+          card.appendChild(pinBadge);
+        }
+
+        if (isArticle) {
+          const h3 = document.createElement("h3");
+          h3.textContent = post.title;
+          card.appendChild(h3);
+
+          const textEl = document.createElement("p");
+          textEl.textContent = post.content;
+          card.appendChild(textEl);
+
+          container.insertBefore(card, hadithAnchor);
+          return;
+        }
+
+        const titleEl = document.createElement("p");
+        titleEl.textContent = post.title;
+        card.appendChild(titleEl);
+
+        if (post.type === "local_video" && post.fileBlob) {
+          const video = document.createElement("video");
+          video.className = "dynamic-video";
+          video.src = URL.createObjectURL(post.fileBlob);
+          video.controls = true;
+          card.appendChild(video);
+        } else if (post.type === "local_image" && post.imageBlob) {
+          const img = document.createElement("img");
+          img.className = "dynamic-thumb";
+          img.src = URL.createObjectURL(post.imageBlob);
+          img.alt = post.title;
+          card.appendChild(img);
+        } else if (post.type === "video") {
+          const thumbSrc = post.thumbBlob
+            ? URL.createObjectURL(post.thumbBlob)
+            : (post.thumbUrl || getDefaultYTThumb(post.content));
+
+          if (thumbSrc) {
+            const link = document.createElement("a");
+            link.href = post.content;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            const thumbImg = document.createElement("img");
+            thumbImg.className = "dynamic-thumb";
+            thumbImg.src = thumbSrc;
+            thumbImg.alt = post.title;
+
+            link.appendChild(thumbImg);
+            card.appendChild(link);
+          }
+
+          const embed = getYT(post.content);
+          if (embed) {
+            const iframe = document.createElement("iframe");
+            iframe.className = "dynamic-iframe";
+            iframe.src = embed;
+            iframe.allowFullscreen = true;
+            card.appendChild(iframe);
+          } else {
+            const a = document.createElement("a");
+            a.className = "watch-link";
+            a.href = post.content;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "مشاهدة الفيديو ↗";
+            card.appendChild(a);
+          }
+        }
+
+        container.insertBefore(card, mediaAnchor);
+      });
+    }
+
+    renderAdminPostsInHome();
+  </script>
+  <script src="min.js"></script>
+</body>
+</html>
