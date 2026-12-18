@@ -1,0 +1,421 @@
+
+
+تصدير
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الأدمن - Mexmoaz</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #14171b;
+      margin: 0;
+      padding: clamp(12px, 3vw, 24px);
+      overflow-x: hidden;
+    }
+    .box, .item {
+      max-width: 720px;
+      margin: 0 auto 16px;
+      background: #c0c1c2;
+      padding: clamp(14px, 3vw, 20px);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+    .item.pinned {
+      border: 2px solid #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .top-bar h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3vw, 1.5rem);
+      color: #120938;
+    }
+    .top-bar a {
+      text-decoration: none;
+      background: #120938;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    label.field-label {
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #1e293b;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 14px;
+      background: #0969da;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pin-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      background: #ca8a04;
+      color: #fff;
+      font-size: 13px;
+    }
+    .pin-btn.active {
+      background: #334155;
+    }
+    .del-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 12px;
+      background: #cf222e;
+      font-size: 13px;
+    }
+    .pin-badge {
+      display: inline-block;
+      background: #eab308;
+      color: #111827;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .item-top h3 {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      word-break: break-word;
+    }
+    .content {
+      margin-top: 12px;
+      line-height: 1.7;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    iframe, video, img.preview-media {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 360px;
+      border: 0;
+      border-radius: 8px;
+      margin-top: 10px;
+      background: #000;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+    }
+    .hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <div class="top-bar">
+      <h2>إضافة محتوى للموقع</h2>
+      <a href="home2.html">الذهاب لصفحة الفيديوهات ↗</a>
+    </div>
+
+    <label class="field-label" for="title">العنوان</label>
+    <input type="text" id="title" placeholder="اكتب العنوان">
+
+    <label class="field-label" for="type">نوع المحتوى</label>
+    <select id="type" onchange="toggleInputs()">
+      <option value="local_video">فيديو من الجهاز (Desktop)</option>
+      <option value="local_image">صورة من الجهاز (Desktop)</option>
+      <option value="video">رابط فيديو يوتيوب (مع صورة مصغرة)</option>
+      <option value="article">كلام / حديث / مقال</option>
+    </select>
+
+    <!-- رفع فيديو من الديسك توب -->
+    <div id="video-file-wrap">
+      <label class="field-label" for="videoFile">اختر فيديو من الجهاز</label>
+      <input type="file" id="videoFile" accept="video/*">
+    </div>
+
+    <!-- رفع صورة من الديسك توب -->
+    <div id="image-file-wrap" class="hidden">
+      <label class="field-label" for="imageFile">اختر صورة من الجهاز</label>
+      <input type="file" id="imageFile" accept="image/*">
+    </div>
+
+    <!-- رابط يوتيوب + صورة مصغرة -->
+    <div id="yt-wrap" class="hidden">
+      <label class="field-label" for="ytUrl">رابط فيديو يوتيوب</label>
+      <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=... أو shorts أو youtu.be">
+
+      <div class="thumb-box">
+        <label class="field-label" for="ytThumbFile" style="margin-top: 0;">صورة مصغرة لليوتيوب من الجهاز (اختياري)</label>
+        <input type="file" id="ytThumbFile" accept="image/*">
+
+        <label class="field-label" for="ytThumbUrl">أو رابط صورة مصغرة (اختياري)</label>
+        <input type="text" id="ytThumbUrl" placeholder="مثال: ميكسات (1).jpg أو رابط صورة">
+        <div class="hint">لو تركت الصورة المصغرة فارغة، هيتم استخدام الصورة الافتراضية للفيديو من يوتيوب.</div>
+      </div>
+    </div>
+
+    <!-- مقال أو حديث -->
+    <div id="article-wrap" class="hidden">
+      <label class="field-label" for="content">النص / المقال / الحديث</label>
+      <textarea id="content" rows="4" placeholder="اكتب المقال أو الحديث هنا..."></textarea>
+    </div>
+
+    <button id="publishBtn" onclick="addPost()">نشر في الموقع</button>
+  </div>
+
+  <div id="admin-posts"></div>
+
+  <script src="storage.js"></script>
+  <script>
+    function toggleInputs() {
+      const type = document.getElementById("type").value;
+      document.getElementById("video-file-wrap").classList.toggle("hidden", type !== "local_video");
+      document.getElementById("image-file-wrap").classList.toggle("hidden", type !== "local_image");
+      document.getElementById("yt-wrap").classList.toggle("hidden", type !== "video");
+      document.getElementById("article-wrap").classList.toggle("hidden", type !== "article");
+    }
+
+    function extractYTId(url) {
+      const m1 = url.match(/youtube\.com\/watch\?v=([^&]+)/);
+      if (m1) return m1[1];
+      const m2 = url.match(/youtu\.be\/([^?&]+)/);
+      if (m2) return m2[1];
+      const m3 = url.match(/youtube\.com\/shorts\/([^?&]+)/);
+      if (m3) return m3[1];
+      return null;
+    }
+
+    function getYT(url) {
+      const id = extractYTId(url);
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+
+    function getDefaultYTThumb(url) {
+      const id = extractYTId(url);
+      return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
+    }
+
+    async function addPost() {
+      const title = document.getElementById("title").value.trim();
+      const type = document.getElementById("type").value;
+      const btn = document.getElementById("publishBtn");
+
+      if (!title) {
+        alert("من فضلك اكتب عنواناً أولاً");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "جاري النشر...";
+
+      try {
+        if (type === "local_video") {
+          const fileInput = document.getElementById("videoFile");
+          const file = fileInput.files[0];
+          if (!file) {
+            alert("من فضلك اختر فيديو من جهازك");
+            return;
+          }
+          await addPostToDB({ title, type, fileBlob: file });
+          fileInput.value = "";
+        } else if (type === "local_image") {
+          const imgInput = document.getElementById("imageFile");
+          const imgFile = imgInput.files[0];
+          if (!imgFile) {
+            alert("من فضلك اختر صورة من جهازك");
+            return;
+          }
+          await addPostToDB({ title, type, imageBlob: imgFile });
+          imgInput.value = "";
+        } else if (type === "video") {
+          const ytUrl = document.getElementById("ytUrl").value.trim();
+          const thumbFile = document.getElementById("ytThumbFile").files[0] || null;
+          const thumbUrl = document.getElementById("ytThumbUrl").value.trim();
+
+          if (!ytUrl) {
+            alert("من فضلك ضع رابط فيديو يوتيوب");
+            return;
+          }
+
+          await addPostToDB({
+            title,
+            type,
+            content: ytUrl,
+            thumbBlob: thumbFile,
+            thumbUrl: thumbUrl
+          });
+
+          document.getElementById("ytUrl").value = "";
+          document.getElementById("ytThumbFile").value = "";
+          document.getElementById("ytThumbUrl").value = "";
+        } else {
+          const content = document.getElementById("content").value.trim();
+          if (!content) {
+            alert("من فضلك اكتب المحتوى");
+            return;
+          }
+          await addPostToDB({ title, type, content });
+          document.getElementById("content").value = "";
+        }
+
+        document.getElementById("title").value = "";
+        await renderAdmin();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "نشر في الموقع";
+      }
+    }
+
+    async function togglePin(id) {
+      await togglePinPostInDB(id);
+      await renderAdmin();
+    }
+
+    async function deletePost(id) {
+      await deletePostFromDB(id);
+      await renderAdmin();
+    }
+
+    async function renderAdmin() {
+      const box = document.getElementById("admin-posts");
+      const posts = await getAllPostsFromDB();
+      box.innerHTML = "";
+
+      posts.forEach((post) => {
+        const div = document.createElement("div");
+        div.className = post.pinned ? "item pinned" : "item";
+
+        const top = document.createElement("div");
+        top.className = "item-top";
+
+        const titleWrap = document.createElement("div");
+        const h3 = document.createElement("h3");
+        h3.textContent = post.title;
+        titleWrap.appendChild(h3);
+
+        if (post.pinned) {
+          const badge = document.createElement("span");
+          badge.className = "pin-badge";
+          badge.textContent = "📌 مثبّت في الأول";
+          titleWrap.appendChild(badge);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const pinBtn = document.createElement("button");
+        pinBtn.className = post.pinned ? "pin-btn active" : "pin-btn";
+        pinBtn.textContent = post.pinned ? "إلغاء التثبيت" : "تثبيت";
+        pinBtn.onclick = () => togglePin(post.id);
+
+        const btn = document.createElement("button");
+        btn.className = "del-btn";
+        btn.textContent = "حذف";
+        btn.onclick = () => deletePost(post.id);
+
+        actions.append(pinBtn, btn);
+        top.append(titleWrap, actions);
+        div.appendChild(top);
+
+        const body = document.createElement("div");
+        body.className = "content";
+
+        if (post.type === "local_video" && post.fileBlob) {
+          const video = document.createElement("video");
+          video.src = URL.createObjectURL(post.fileBlob);
+          video.controls = true;
+          body.appendChild(video);
+        } else if (post.type === "local_image" && post.imageBlob) {
+          const img = document.createElement("img");
+          img.className = "preview-media";
+          img.src = URL.createObjectURL(post.imageBlob);
+          img.alt = post.title;
+          body.appendChild(img);
+        } else if (post.type === "video") {
+          const thumbSrc = post.thumbBlob
+            ? URL.createObjectURL(post.thumbBlob)
+            : (post.thumbUrl || getDefaultYTThumb(post.content));
+
+          if (thumbSrc) {
+            const thumbImg = document.createElement("img");
+            thumbImg.className = "preview-media";
+            thumbImg.src = thumbSrc;
+            thumbImg.alt = `صورة مصغرة - ${post.title}`;
+            body.appendChild(thumbImg);
+          }
+
+          const embed = getYT(post.content);
+          if (embed) {
+            const iframe = document.createElement("iframe");
+            iframe.src = embed;
+            iframe.allowFullscreen = true;
+            body.appendChild(iframe);
+          } else {
+            const a = document.createElement("a");
+            a.href = post.content;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = "فتح الفيديو";
+            body.appendChild(a);
+          }
+        } else {
+          body.textContent = post.content;
+        }
+
+        div.appendChild(body);
+        box.appendChild(div);
+      });
+    }
+
+    renderAdmin();
+  </script>
+</body>
+</html>
